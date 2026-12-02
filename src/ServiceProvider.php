@@ -34,6 +34,10 @@ class ServiceProvider extends AddonServiceProvider
         ],
     ];
 
+    protected $publishables = [
+        __DIR__.'/../resources/assets' => '',
+    ];
+
     protected $vite = [
         'input' => [
             'resources/js/cp.js',
