@@ -72,6 +72,7 @@ All in `MityDigital\FuseUtilities\Rules`. They accept a plain string or a Statam
 | `IsCodeFieldtypeHtmlRule` | Contains well-formed HTML elements or comments (plain text fails). |
 | `IsTailwindLikeRule('integer')` | Space-separated tokens like `350 md:600`. |
 | `IsTailwindLikeRule('ratio')` | Space-separated tokens like `16/9 lg:3/1`. |
+| `IsRedirectSourceRule({site})` | A site-relative path (leading slash, no trailing slash, query string or domain) that is not a live page in the site and not the redirect's own destination. Used by the `fuse-utilities::redirect` fieldset. |
 
 In blueprint or fieldset YAML (single-quoted, with `''` for a quote inside):
 

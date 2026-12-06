@@ -1,0 +1,65 @@
+title: Redirect
+fields:
+  -
+    handle: title
+    field:
+      type: text
+      display: Source
+      instructions: 'The path to redirect from, relative to the site, such as `/about/old-page`. It is only followed when no page lives at this path.'
+      instructions_position: below
+      input_type: text
+      listable: true
+      validate:
+        - required
+        - 'new \Statamic\Rules\UniqueEntryValue({collection}, {id}, {site})'
+        - 'new MityDigital\FuseUtilities\Rules\IsRedirectSourceRule({site})'
+  -
+    handle: redirect
+    field:
+      type: group
+      display: Redirect
+      fullscreen: false
+      border: false
+      hide_display: true
+      fields:
+        -
+          handle: url
+          field:
+            type: link
+            display: Destination
+            default_option: entry
+            validate:
+              - required
+        -
+          handle: status
+          field:
+            type: radio
+            display: 'HTTP Status'
+            inline: true
+            options:
+              -
+                key: 301
+                value: '301 (Permanent)'
+              -
+                key: 302
+                value: '302 (Temporary)'
+            default: 301
+            validate:
+              - required
+  -
+    handle: note
+    field:
+      type: textarea
+      display: Note
+      instructions: 'What the redirect is for. Not shown on the site.'
+      instructions_position: below
+  -
+    handle: source_entry
+    field:
+      type: entries
+      display: 'Created from'
+      instructions: 'The entry that moved, when the redirect was created automatically. Automatic redirects are removed when their entry moves back.'
+      instructions_position: below
+      max_items: 1
+      mode: default
+      create: false

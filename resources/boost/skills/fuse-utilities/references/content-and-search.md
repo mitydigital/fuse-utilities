@@ -63,3 +63,8 @@ Index rich fields as plain text by adding transformers to an index in `config/st
 - `PageBuilderTransformer` returns `PageBuilder::toText(...)`.
 - Both render the project views above, so those views must work outside a page request (no reliance on
   request-only variables). Re-index after changing them: `php please search:update --all`.
+
+## Leaving redirects out of search
+
+Add `'filter' => \MityDigital\FuseUtilities\SearchFilters\ExcludeRedirectsFilter::class` to an index whose
+`searchables` include the redirects collection (`all` or `content`). See [redirects.md](redirects.md).

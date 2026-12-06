@@ -139,6 +139,26 @@ use MityDigital\FuseUtilities\Contracts\ImageUrlGenerator;
 $this->app->bind(ImageUrlGenerator::class, ProjectImageUrlGenerator::class);
 ```
 
+## Redirects
+
+Old URLs keep working when an entry is renamed or moved: an automatic redirect is created to the entry, for its child
+pages and for collections mounted on it. Editors can also add their own redirects. Redirects are only followed when a
+request would otherwise be a 404, and how often each one is followed is counted in
+`storage/app/fuse-utilities/redirect-hits.json` (outside of git).
+
+Redirects are off until the redirects collection exists. The Fuse Starter Kit includes it. On an older site, run:
+
+```shell
+php please fuse:install-redirects
+```
+
+It creates `content/collections/redirects.yaml` and a blueprint that imports the `fuse-utilities::redirect` fieldset.
+It only creates what is missing, so it is safe to run again, and it never changes an existing collection or blueprint.
+Settings are under `redirects` in `config/fuse-utilities.php`.
+
+To leave redirect entries out of a search index, add
+`'filter' => \MityDigital\FuseUtilities\SearchFilters\ExcludeRedirectsFilter::class` to the index.
+
 ## Listeners
 
 ### Prevent Deleting Mounts
