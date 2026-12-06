@@ -1,6 +1,6 @@
 ---
 name: fuse-utilities
-description: "Use when building or changing front-end Blade templates, forms, scripts, SEO metadata or control panel blueprints in a Statamic site that uses the mitydigital/fuse-utilities package (Mity Digital's Fuse Starter Kit). Covers responsive images (the <x-fuse-utilities::image> component that project image components wrap, breakpoint widths and aspect ratios), private image URLs via ImageUrlGenerator, Bard and page builder rendering (Bard, PageBuilder, Html facades), search transformers, form helpers (Forms facade, captcha), script injection (<x-fuse-utilities::scripts>, Scripts facade), JSON-LD (StructuredMetadata facade), the @comment Blade directive, Dialog::registerId, the Theme base class, validation rules, custom control panel conditions and the fuse: artisan commands. Do not use for general Statamic or Laravel work that does not touch these features."
+description: "Use when building or changing front-end Blade templates, forms, scripts, SEO metadata or control panel blueprints in a Statamic site that uses the mitydigital/fuse-utilities package (Mity Digital's Fuse Starter Kit). Covers responsive images (the <x-fuse-utilities::image> component that project image components wrap, breakpoint widths and aspect ratios), private image URLs via ImageUrlGenerator, Bard and page builder rendering (Bard, PageBuilder, Html facades), search transformers, form helpers (Forms facade, captcha), script injection (<x-fuse-utilities::scripts>, Scripts facade), JSON-LD (StructuredMetadata facade), the @comment Blade directive, Dialog::registerId, the Theme base class, validation rules, custom control panel conditions, redirects (automatic redirects when entries are renamed or moved, the redirects collection, fuse:install-redirects, hit counts) and the fuse: artisan commands. Do not use for general Statamic or Laravel work that does not touch these features."
 ---
 
 # Fuse Utilities
@@ -27,6 +27,7 @@ them in other projects.
 | Build front-end forms: required fields, messages, submit labels, captcha | [references/forms.md](references/forms.md) |
 | Inject global or per-page scripts, output JSON-LD and breadcrumbs, use the metadata fieldsets | [references/scripts-and-seo.md](references/scripts-and-seo.md) |
 | `@comment`, `<x-fuse-utilities::tailwind>`, dialogs, themes, validation rules, control panel conditions | [references/blade-cp-and-validation.md](references/blade-cp-and-validation.md) |
+| Redirects: the redirects collection, automatic redirects when entries move, `fuse:install-redirects`, hits, search | [references/redirects.md](references/redirects.md) |
 | `fuse:path-references`, `fuse:generate-tailwind`, deletion guards, publishing | [references/commands-and-events.md](references/commands-and-events.md) |
 
 ## Rules

@@ -31,6 +31,11 @@ standard:
 
 `version` must be `4`. Each class in `classes` is lower-cased and repeated with `[colour]` replaced by each colour.
 
+## `php please fuse:install-redirects {--collection=}`
+
+Creates the redirects collection and blueprint on a site that already uses the package. Safe to run again. See
+[redirects.md](redirects.md).
+
 ## Collection mounts cannot be deleted in production
 
 When `APP_ENV=production`, deleting an entry that is a collection's mount (e.g. the "Blog" page) throws an

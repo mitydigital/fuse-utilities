@@ -19,4 +19,25 @@ return [
         'default_fit' => 'crop_focal',
         'densities' => [1, 2],
     ],
+
+    'redirects' => [
+        /*
+         * The collection that holds redirects. Redirects are off until it exists:
+         * run `php please fuse:install-redirects` to create it.
+         */
+        'collection' => 'redirects',
+
+        /*
+         * Collections whose renamed or moved entries do not get a redirect.
+         */
+        'exclude_collections' => [],
+
+        /*
+         * Count how often each redirect is followed, in a JSON file outside of git.
+         */
+        'hits' => [
+            'enabled' => true,
+            'path' => storage_path('app/fuse-utilities/redirect-hits.json'),
+        ],
+    ],
 ];
